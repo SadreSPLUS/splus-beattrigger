@@ -26,7 +26,7 @@
 ### Installation (for Developers)
 ```bash
 # Clone the repository
-git clone https://github.com/YOUR_USERNAME/splus-beattrigger.git
+git clone https://github.com/SadreSPLUS/splus-beattrigger.git
 
 # Install dependencies
 npm install
@@ -39,4 +39,5 @@ npm run package
 ```
 
 ---
-*Created by SPLUS - Professional Light & Sound Integration.*
+*Created by SPLUS - Professional Light & Sound Integration.*  
+<sub><sup>*Built with AI assistance*</sup></sub>
