@@ -1,0 +1,135 @@
+body {
+    background-color: #f3f3f3;
+    color: #202020;
+    font-family: 'Segoe UI Variable', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.container {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 8px;
+    border: 1px solid #e5e5e5;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    width: 100%;
+    max-width: 500px;
+}
+
+h1 {
+    text-align: center;
+    font-size: 1.6em;
+    font-weight: 600;
+    margin-top: 0;
+    margin-bottom: 25px;
+    color: #000;
+}
+
+.control-group {
+    background: transparent;
+    padding: 0;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+label {
+    font-size: 0.9em;
+    color: #444;
+    font-weight: 500;
+}
+
+select, input[type="text"], input[type="number"], button {
+    background: #ffffff;
+    color: #000;
+    border: 1px solid #d1d1d1;
+    padding: 8px 12px;
+    border-radius: 4px;
+    outline: none;
+    font-size: 0.95em;
+    transition: all 0.15s;
+}
+
+select:hover, input[type="text"]:hover, input[type="number"]:hover {
+    border-color: #999;
+}
+
+select:focus, input:focus {
+    border-color: #0067c0;
+    border-bottom: 2px solid #0067c0;
+}
+
+button {
+    background: #fbfbfb;
+    border: 1px solid #cccccc;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+button:hover {
+    background: #f0f0f0;
+}
+
+button:disabled {
+    background: #f3f3f3;
+    color: #aaa;
+    border-color: #e0e0e0;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background: #0067c0;
+    color: white;
+    border-color: #0067c0;
+}
+
+.btn-primary:hover {
+    background: #005a9e;
+}
+
+input[type="range"] {
+    accent-color: #0067c0;
+}
+
+.status-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 25px;
+    font-weight: 500;
+}
+
+.indicator {
+    width: 16px;
+    height: 16px;
+    background: #cccccc;
+    border-radius: 50%;
+    transition: background 0.05s, transform 0.05s;
+}
+
+.indicator.active {
+    background: #00cc66;
+    transform: scale(1.2);
+}
+
+canvas {
+    width: 100%;
+    height: 100px;
+    background: #f9f9f9;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    margin-top: 15px;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 0.75em;
+    color: #888888;
+}
+
+.footer p { margin: 0; }

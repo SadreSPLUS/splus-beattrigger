@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SPLUS BeatTrigger</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>SPLUS BeatTrigger</h1>
+        
+        <div class="control-group">
+            <label for="audioSource">Audio Source</label>
+            <div style="display:flex; gap:10px;">
+                <select id="audioSource" style="flex:1;">
+                    <option value="desktop">System Audio (Desktop)</option>
+                    <option value="microphone">Microphone</option>
+                </select>
+                <button id="startAudioBtn" class="btn-primary">Start</button>
+                <button id="stopAudioBtn" disabled>Stop</button>
+            </div>
+        </div>
+
+        <div class="control-group">
+            <label>Media Controls</label>
+            <div style="display:flex; gap:10px; justify-content: space-between;">
+                <button id="btnPrev" style="flex:1;">⏮ Prev</button>
+                <button id="btnPlayPause" style="flex:1;">⏯ Play/Pause</button>
+                <button id="btnNext" style="flex:1;">Next ⏭</button>
+            </div>
+        </div>
+
+        <div class="control-group">
+            <label for="outputMode">Output Mode</label>
+            <select id="outputMode" style="font-weight: 600; border-color: #0067c0;">
+                <option value="osc" selected>QLC+ Direct (OSC Protocol)</option>
+                <option value="keyboard">PC Keyboard Emulation</option>
+                <option value="midi">Virtual MIDI Signal</option>
+            </select>
+        </div>
+
+        <!-- MIDI Panel -->
+        <div id="panelMidi" style="display:none;">
+            <div class="control-group">
+                <label for="midiOutput">MIDI Destination</label>
+                <select id="midiOutput"></select>
+            </div>
+            <div class="control-group">
+                <label>Note Config</label>
+                <div style="display:flex; gap:5px;">
+                    <input type="number" id="midiNote" value="36" style="flex:1;">
+                    <input type="number" id="midiChannel" value="1" style="width:50px;">
+                </div>
+            </div>
+        </div>
+
+        <!-- Keyboard Panel -->
+        <div id="panelKeyboard" style="display:none;">
+            <div class="control-group">
+                <label>Target Key</label>
+                <div style="display: flex; gap: 10px;">
+                    <input type="text" id="keyboardOutput" value="a" readonly style="flex: 1; text-align: center;">
+                    <button id="learnKeyBtn" class="btn-primary">Learn Key</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- OSC Panel -->
+        <div id="panelOsc">
+            <div class="control-group">
+                <label>OSC Path for Beat</label>
+                <div style="display: flex; gap:5px;">
+                    <input type="text" id="oscPath" value="/beat" style="flex:1;">
+                    <span style="align-self:center; font-size: 10px; color:#888;">Port 7700</span>
+                </div>
+            </div>
+        </div>
+
+        <div style="border-top: 1px solid #eee; margin: 15px 0;"></div>
+
+        <div class="control-group">
+            <label for="autoStop" style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                <input type="checkbox" id="autoStop" checked> 
+                <strong>Auto-Stop Lights on Silence</strong>
+            </label>
+            <div id="autoStopConfig" style="font-size: 0.75em; color: #666; padding-left: 24px;">
+                Sends <strong>/stop</strong> (OSC) or <strong>ESC</strong> key after 1.5s of silence.
+            </div>
+        </div>
+
+        <div class="control-group">
+            <label for="sensitivity">Sensitivity (Trigger Level)</label>
+            <div style="display: flex; gap: 10px; align-items:center;">
+                <input type="range" id="sensitivity" min="102" max="500" value="140" style="flex:1;">
+                <span id="sensitivityVal" style="font-weight:bold; min-width: 40px;">1.4x</span>
+            </div>
+            <label for="debounce">Min Sync Delay (ms)</label>
+            <input type="number" id="debounce" value="150" min="10" max="1000">
+        </div>
+
+        <canvas id="visualizer"></canvas>
+
+        <div class="status-box">
+            <div id="beatIndicator" class="indicator"></div>
+            <span id="statusMessage">Standby</span>
+        </div>
+        
+        <div class="footer">
+            <p>Designed for Professional Stage Lights by SPLUS</p>
+        </div>
+    </div>
+    <script src="renderer.js"></script>
+</body>
+</html>
